@@ -21,14 +21,12 @@ Matplotlib สำหรับแสดงผลแผนภาพและกร
 การติดตั้งและใช้งานบน Windows
 1. ติดตั้ง Python และไลบรารี
 เปิด Command Prompt หรือ Terminal ใน VS Code บน Windows แล้วรันคำสั่ง:
-Bash
 pip install matplotlib numpy pandas scikit-learn
 2. เตรียมไฟล์ข้อมูลและรันโปรแกรม
 นำไฟล์ชุดข้อมูล EEG (เช่น eeg_data.csv) มาวางไว้ในโฟลเดอร์เดียวกับ EEG1.py
 ตรวจสอบชื่อไฟล์และชื่อคอลัมน์ป้ายกำกับ (label) ในโค้ดให้ตรงกับข้อมูลจริง
 
 รันโปรแกรมผ่าน Terminal บน Windows:
-Bash
 python EEG1.py
 
 ผลการทดลอง
