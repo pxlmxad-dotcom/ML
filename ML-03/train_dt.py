@@ -10,7 +10,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier, plot_tree
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path("outputs").resolve().parent.parent
 OUT_DIR = BASE_DIR / "outputs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 # 1. โหลดข้อมูลและแบ่ง Train / Test (แบบ Stratified เพื่อคงสัดส่วนทั้ง 3 คลาส)
