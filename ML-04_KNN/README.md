@@ -94,8 +94,6 @@ python sommelier_knn_csv.py winequality-red.csv quality
  
 ## 6. ผลการทดลองและวิเคราะห์ผล (Results & Discussion)
 6.1 สรุปผลการทดสอบบน Hold-out Test Set (45 ตัวอย่าง)
-
----
 | Experiment |  Accuracy  |  Macro F1  |  หมายเหตุ |
 | :--- | :---: | :---: | :--- |
 | Best KNN (All 13 features) | 0.9778 | 0.9771 | Weighted avg ~0.9795 (45 samples) |
@@ -109,4 +107,17 @@ Limitations & Future Work
 ชุดข้อมูล load_wine มีขนาดเล็ก (178 ตัวอย่าง) และแยกคลาสค่อนข้างชัด จึงควรประเมินด้วย Repeated Cross-Validation และทดสอบกับข้อมูลไวน์ต่างปีเพาะปลูกหรือไวน์แบบ Blend เพิ่มเติม
 
 โมเดล KNN ไวต่อสเกลข้อมูลและสัญญาณรบกวน (Noise) จึงต้องใช้ Pipeline ควบคู่กับ StandardScaler เพื่อป้องกัน Data Leakage
- 
+
+6.2 กราฟและภาพประกอบผลการทดลอง
+#### กราฟการจูนค่า $k$ (Hyperparameter Tuning Curve)
+![k Tuning Curve](outputs/k_tuning_curve.png)
+#### เมทริกซ์ความสับสน (Confusion Matrix)
+![Confusion Matrix](outputs/confusion_matrix.png)
+
+## 7. ข้อจำกัดและแนวทางพัฒนาต่อ (Limitations & Future Work)
+ขนาดชุดข้อมูล: load_wine มีจำนวนตัวอย่างค่อนข้างน้อย (178 ตัวอย่าง) และมีการแยกคลาสที่ชัดเจน การทดสอบเพียง Train/Test split เดียวอาจให้คะแนนชนกันได้ง่าย จึงควรใช้ Repeated Stratified K-Fold CV ร่วมด้วย
+ความซับซ้อนของไวน์ในโลกจริง: ข้อมูลในแล็บนี้ยังไม่ครอบคลุมกรณีไวน์แบบผสม (Blend), กระบวนการผลิตเฉพาะทาง (เช่น saignée) หรือความแปรผันตามปีเพาะปลูก (Vintage) และอายุการบ่ม
+การพัฒนาต่อ: สามารถนำโค้ด sommelier_knn_csv.py ไปทดสอบกับชุดข้อมูลขนาดใหญ่ขึ้น เช่น Wine Quality Dataset หรือข้อมูลโปรไฟล์สารระเหยจากเครื่องวิเคราะห์จริง เพื่อเปรียบเทียบ KNN กับโมเดลอื่น (เช่น Random Forest หรือ SVM)
+## 8. เอกสารอ้างอิง (References)
+LECO Thailand: จากองุ่นสู่แก้วไวน์: เรื่องราวของเคมี รสชาติ และผู้คน (Wine Flavour & GCxGC-TOFMS)
+scikit-learn Documentation: KNeighborsClassifier, StandardScaler, Pipeline, และ load_wine dataset
