@@ -1,6 +1,7 @@
 ## ML-04 KNN: Classification of wine from chemistry
 
-โปรเจกต์การจำแนกสายพันธุ์ไวน์ (Wine Classification) ด้วยอัลกอริทึม **k-Nearest Neighbors (KNN)** สำหรับปฏิบัติการ **ML-LAB-04** โดยไม่ได้มุ่งเน้นเพียงการจูนโมเดลให้ได้ค่าความแม่นยำสูงสุด แต่ยังออกแบบการทดลองเพื่อพิสูจน์ผลกระทบของ **Feature Scaling**, การเปรียบเทียบ **Distance Metric & Weights**, และการทำ **Feature Stress Test (Ablation)** เพื่อเชื่อมโยงกับบริบททางเคมีและกลิ่นรสของไวน์ในโลกความเป็นจริง
+โปรเจกต์การจำแนกสายพันธุ์ไวน์ (Wine Classification) ด้วยอัลกอริทึม **k-Nearest Neighbors (KNN)** 
+โดยไม่ได้มุ่งเน้นเพียงการจูนโมเดลให้ได้ค่าความแม่นยำสูงสุด แต่ยังออกแบบการทดลองเพื่อพิสูจน์ผลกระทบของ **Feature Scaling**, การเปรียบเทียบ **Distance Metric & Weights**, และการทำ **Feature Stress Test (Ablation)** เพื่อเชื่อมโยงกับบริบททางเคมีและกลิ่นรสของไวน์ในโลกความเป็นจริง
 
 ## Domain Background & Motivation
 
@@ -46,37 +47,32 @@
 การประมวลผลทั้งหมดถูกห่อหุ้มไว้ใน `Pipeline` ของ `scikit-learn` เพื่อป้องกัน **Data Leakage** (ให้ `StandardScaler` เรียนรู้ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานจากชุด Train หรือแต่ละ Fold เท่านั้น)
 
 flowchart TD
-   A[Load Wine Dataset / Custom CSV] --> B[Stratified Train/Test Split 75/25]
-   B --> C[Compare Raw KNN vs Scaled KNN]
-   B --> D[5-Fold Stratified CV Grid Search]
-   subgraph Tuning["Hyperparameter Tuning (No Data Leakage)"]
-       D --> E[Pipeline: StandardScaler + KNN]
-       E --> F[Tune k, Distance Metric, Weights]
-   end
-   F --> G[Select Best Config by Macro F1]
-   G --> H[Final Evaluation on Hold-out Test Set]
-   H --> I[Save knn_cv_results.csv]
-   H --> J[Save k_tuning_curve.png]
-   H --> K[Save confusion_matrix.png]
-   G --> L[Feature Stress Test: Drop Color Features]
-   L --> M[Error Analysis & Domain Discussion]
+
+    A[Load Wine Dataset / Custom CSV] --> B[Stratified Train/Test Split 75/25]
+    B --> C[Compare Raw KNN vs Scaled KNN]
+    B --> D[5-Fold Stratified CV Grid Search]
+    subgraph Tuning["Hyperparameter Tuning (No Data Leakage)"]
+    D --> E[Pipeline: StandardScaler + KNN]
+    E --> F[Tune k, Distance Metric, Weights]
+    end
+    F --> G[Select Best Config by Macro F1]
+    G --> H[Final Evaluation on Hold-out Test Set]
+    H --> I[Save knn_cv_results.csv]
+    H --> J[Save k_tuning_curve.png]
+    H --> K[Save confusion_matrix.png]
+    G --> L[Feature Stress Test: Drop Color Features]
+    L --> M[Error Analysis & Domain Discussion]
 
 ## 4. โครงสร้างโปรเจกต์ (Project Structure)
 ML-04/
 
-├── sommelier_knn.py          # สคริปต์ทดลองหลัก (Wine Dataset + Tuning + Ablation)
-
-├── sommelier_knn_csv.py      # สคริปต์เสริมสำหรับรันกับไฟล์ CSV ภายนอก
-
-├── outputs/
-
-│   ├── knn_cv_results.csv    # ตารางผล 5-Fold CV ของทุกค่า k, metric และ weights
-
-│   ├── confusion_matrix.png  # ภาพเมทริกซ์ความสับสนบนชุด Test Set
-
-│   └── k_tuning_curve.png    # กราฟเปรียบเทียบค่า Macro F1 ตามค่า k
-
-└── README.md                 # เอกสารอธิบายโปรเจกต์และสรุปผลการทดลอง
+    ├── sommelier_knn.py          # สคริปต์ทดลองหลัก (Wine Dataset + Tuning + Ablation
+    ├── sommelier_knn_csv.py      # สคริปต์เสริมสำหรับรันกับไฟล์ CSV ภายนอก
+    ├── outputs/
+    │   ├── knn_cv_results.csv    # ตารางผล 5-Fold CV ของทุกค่า k, metric และ weights
+    │   ├── confusion_matrix.png  # ภาพเมทริกซ์ความสับสนบนชุด Test Set
+    │   └── k_tuning_curve.png    # กราฟเปรียบเทียบค่า Macro F1 ตามค่า k
+    └── README.md                 # เอกสารอธิบายโปรเจกต์และสรุปผลการทดลอง
 
 ## 5. วิธีการติดตั้งและใช้งาน (Installation & Usage)
 
