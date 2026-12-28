@@ -1,5 +1,4 @@
 ## ML-04 KNN: Classification of wine from chemistry
-# Sommelier KNN — Wine Classification (ML-LAB-04)
 
 โปรเจกต์การจำแนกสายพันธุ์ไวน์ (Wine Classification) ด้วยอัลกอริทึม **k-Nearest Neighbors (KNN)** สำหรับปฏิบัติการ **ML-LAB-04** โดยไม่ได้มุ่งเน้นเพียงการจูนโมเดลให้ได้ค่าความแม่นยำสูงสุด แต่ยังออกแบบการทดลองเพื่อพิสูจน์ผลกระทบของ **Feature Scaling**, การเปรียบเทียบ **Distance Metric & Weights**, และการทำ **Feature Stress Test (Ablation)** เพื่อเชื่อมโยงกับบริบททางเคมีและกลิ่นรสของไวน์ในโลกความเป็นจริง
 
@@ -64,15 +63,38 @@ flowchart TD
 
 ## 4. โครงสร้างโปรเจกต์ (Project Structure)
 ML-04/
+
 ├── sommelier_knn.py          # สคริปต์ทดลองหลัก (Wine Dataset + Tuning + Ablation)
+
 ├── sommelier_knn_csv.py      # สคริปต์เสริมสำหรับรันกับไฟล์ CSV ภายนอก
+
 ├── outputs/
+
 │   ├── knn_cv_results.csv    # ตารางผล 5-Fold CV ของทุกค่า k, metric และ weights
+
 │   ├── confusion_matrix.png  # ภาพเมทริกซ์ความสับสนบนชุด Test Set
+
 │   └── k_tuning_curve.png    # กราฟเปรียบเทียบค่า Macro F1 ตามค่า k
+
 └── README.md                 # เอกสารอธิบายโปรเจกต์และสรุปผลการทดลอง
-   
-Key Results (จากชุดทดสอบ sommelier_knn.py)
+
+## 5. วิธีการติดตั้งและใช้งาน (Installation & Usage)
+
+ติดตั้งแพ็กเกจที่จำเป็น (แนะนำ Python 3.12 / 3.13)
+Bash
+pip install numpy pandas scikit-learn matplotlib
+รันการทดลองหลัก (Wine Dataset)
+Bash
+python sommelier_knn.py
+เมื่อรันเสร็จ สคริปต์จะแสดงผลลัพธ์ใน Terminal และสร้างไฟล์รายงานไว้ในโฟลเดอร์ outputs/ อัตโนมัติ
+รันกับไฟล์ CSV จากภายนอก
+Bash
+python sommelier_knn_csv.py <path_to_csv> <target_column> # ตัวอย่าง:
+python sommelier_knn_csv.py winequality-red.csv quality
+ 
+## 6. ผลการทดลองและวิเคราะห์ผล (Results & Discussion)
+6.1 สรุปผลการทดสอบบน Hold-out Test Set (45 ตัวอย่าง)
+
 ---
 | Experiment |  Accuracy  |  Macro F1  |  หมายเหตุ |
 | :--- | :---: | :---: | :--- |
