@@ -32,3 +32,19 @@ flowchart TD
 
     H --> I[Error Analysis & Discussion]
  
+Key Results (จากชุดทดสอบ sommelier_knn.py)
+---
+| Experiment |  Accuracy  |  Macro F1  |  หมายเหตุ |
+| :--- | :---: | :---: | :--- |
+| Best KNN (All 13 features) | 0.9778 | 0.9771 | Weighted avg ~0.9795 (45 samples) |
+| Without color (color_intensity, hue) | 0.9778 | 0.9771 | ยังแยกคลาสได้ดีแม้ไม่พึ่งสี |
+
+ดูผลจูนค่า 
+
+k
+k และระยะทางทั้งหมดได้ที่ outputs/knn_cv_results.csv, outputs/k_tuning_curve.png และ outputs/confusion_matrix.png
+Limitations & Future Work
+ชุดข้อมูล load_wine มีขนาดเล็ก (178 ตัวอย่าง) และแยกคลาสค่อนข้างชัด จึงควรประเมินด้วย Repeated Cross-Validation และทดสอบกับข้อมูลไวน์ต่างปีเพาะปลูกหรือไวน์แบบ Blend เพิ่มเติม
+
+โมเดล KNN ไวต่อสเกลข้อมูลและสัญญาณรบกวน (Noise) จึงต้องใช้ Pipeline ควบคู่กับ StandardScaler เพื่อป้องกัน Data Leakage
+ 
